@@ -1,0 +1,24 @@
+@baseUrl = http://localhost:4000
+
+### Tags - Creates
+POST {{baseUrl}}/tags
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "c++",
+  "slug": "c++",
+  "description": "All posts c++"
+}
+
+### All tags
+GET {{baseUrl}}/tags
+Accept:application/json
+
+### Delete tags
+DELETE {{baseUrl}}/tags
+?id=5
+
+### SoftDelete
+DELETE {{baseUrl}}/tags/soft-delete 
+?id=5

@@ -1,0 +1,57 @@
+@baseUrl = http://localhost:4000
+
+### Users - Get all
+GET {{baseUrl}}/users
+?limit=10
+&page=2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEyLCJlbWFpbCI6Im5haGlkMUBnbWFpbC5jb20iLCJpYXQiOjE3NTY4MTYxMjEsImV4cCI6MTc1NjgxOTcyMSwiYXVkIjoibG9jYWxob3N0OjMwMDAiLCJpc3MiOiJsb2NhbGhvc3Q6MzAwMCJ9.Lm7wHlMt4iRu1jCAxp5vINfafyEd7hI1NwlCw34baLk
+Accept: application/json
+
+### Users - Create
+POST {{baseUrl}}/users
+Content-Type: application/json
+Accept: application/json
+
+{
+    "lastName": "nahid",
+    "firstName":"nahid hasan",
+    "email": "nahid1@gmail.com",
+    "password":"Nahid1234#"
+}
+
+###Users - Get id
+GET {{baseUrl}}/users/123/nahid
+Accept: application/json
+
+###Users - patch
+PATCH {{baseUrl}}/users/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEyLCJlbWFpbCI6Im5haGlkMUBnbWFpbC5jb20iLCJpYXQiOjE3NTY3NTczODUsImV4cCI6MTc1Njc2MDk4NSwiYXVkIjoibG9jYWxob3N0OjMwMDAiLCJpc3MiOiJsb2NhbGhvc3Q6MzAwMCJ9.UNBV3NtWAxo5wDZiOVyOMKKNzA5Pj2Oc4JIuMkgkPbk
+
+{
+    "email": "nahid@gmail.com",
+    "firstName": "nahid hasan"
+}
+
+
+### Users - Create many
+POST {{baseUrl}}/users/create-many
+Content-Type: application/json
+Accept: application/json
+
+{
+"users":[
+    {
+     "firstName":"nahid hasan",
+     "lastName": "nahid",
+     "email":"test1@gmail.com",
+     "password":"Nahid1234#"
+    },
+    {
+     "firstName":"Tom",
+     "lastName": "nahid",
+     "email":"tom1@gmail.com",
+     "password":"Nahid1234#"
+    }
+]
+}
