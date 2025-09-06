@@ -1,5 +1,6 @@
 export default () => ({
   appName: process.env.APP_NAME || 'PosterBD',
+  apiVersion: process.env.API_VERSION,
   port: parseInt(process.env.PORT ?? '3000', 10),
   database: {
     host: process.env.DATABASE_HOST,
@@ -16,8 +17,14 @@ export default () => ({
     token_ttl: process.env.JWT_ACCESS_TOKEN_TTL,
     refresh_ttl: process.env.JWT_REFRESH_TOKEN_TTL,
   },
-  google:{
+  google: {
     client_id: process.env.CLIENT_ID,
-    client_secret: process.env.CLIENT_SECRET
+    client_secret: process.env.CLIENT_SECRET,
   },
+  smtp:{
+    host:process.env.SMTP_HOST,
+    port:process.env.SMTP_PORT,
+    username:process.env.SMTP_USERNAME,
+    password:process.env.SMTP_PASSWORD,
+  }
 });

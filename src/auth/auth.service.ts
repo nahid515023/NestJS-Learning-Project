@@ -8,15 +8,16 @@ import { GenerateRefreshTokensProvider } from './providers/generate-refresh-toke
 export class AuthService {
   constructor(
     private readonly singInProvider: SingInProvider,
-    private readonly generateRefreshTokensProvider:GenerateRefreshTokensProvider
+    private readonly generateRefreshTokensProvider: GenerateRefreshTokensProvider,
   ) {}
 
   async signIn(signinDto: SinginDto) {
     return this.singInProvider.signIn(signinDto);
   }
 
-   async refresh(refreshTokenDto:RefreshTokenDto) {
-    return await this.generateRefreshTokensProvider.refreshTokens(refreshTokenDto) ;
+  async refresh(refreshTokenDto: RefreshTokenDto) {
+    return await this.generateRefreshTokensProvider.refreshTokens(
+      refreshTokenDto,
+    );
   }
-
 }

@@ -8,6 +8,7 @@ import { CreateUserDtos } from 'src/users/dtos/create-user.dto';
 import { Users } from 'src/users/entity/user.entity';
 import { Repository } from 'typeorm';
 import { HashingProviders } from 'src/auth/providers/hashing.provider';
+import { MailService } from '../../mail/mail.service';
 
 @Injectable()
 export class CreateUserProviders {
@@ -15,6 +16,7 @@ export class CreateUserProviders {
     @InjectRepository(Users)
     private readonly usersRepository: Repository<Users>,
     private readonly hashingProviders: HashingProviders,
+    private readonly mailService:MailService
   ) {}
 
   async create(
@@ -60,7 +62,11 @@ export class CreateUserProviders {
       );
     }
 
-    const { password, ...userWithoutPassword } = newUser;
-    return userWithoutPassword;
+    try{
+      await this.mailService.sendUserWelcome(newUser);
+    }catch(error){
+      throw new RequestTimeoutException(error);
+    }
+    return newUser;
   }
 }

@@ -1,3 +1,4 @@
+import { Exclude } from 'class-transformer';
 import { Posts } from 'src/posts/entity/post.entity';
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
@@ -33,13 +34,15 @@ export class Users {
     length: 96,
     nullable: true,
   })
+  @Exclude()
   password?: string;
 
   @Column({
     type: 'varchar',
     nullable: true,
   })
-  googleId?:string;
+  @Exclude()
+  googleId?: string;
 
   @OneToMany(() => Posts, (post) => post.author)
   posts: Posts[];

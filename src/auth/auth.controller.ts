@@ -19,7 +19,7 @@ export class AuthController {
   @Post('refresh-tokens')
   @HttpCode(HttpStatus.OK)
   @Auth(AuthType.None)
-  async refresh(@Body() refreshTokenDto:RefreshTokenDto){
-      return await this.authService.refresh(refreshTokenDto);
+  async refresh(@Body() refreshTokenDto: RefreshTokenDto) {
+    return await this.authService.refresh(refreshTokenDto);
   }
 }

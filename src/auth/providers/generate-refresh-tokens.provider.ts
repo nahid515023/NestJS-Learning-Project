@@ -18,20 +18,19 @@ export class GenerateRefreshTokensProvider {
 
   async refreshTokens(refreshTokenDto: RefreshTokenDto) {
     try {
-      const { sub } = await this.jwtService.verifyAsync<Pick<ActiveUserData,'sub'>>(
-        refreshTokenDto.refreshToken,
-        {
-          secret: this.configService.get<string>('jwtSecret.refresh'),
-          audience: this.configService.get('jwtSecret.audience'),
-          issuer: this.configService.get('jwtSecret.issuer'),
-        },
-      );
+      const { sub } = await this.jwtService.verifyAsync<
+        Pick<ActiveUserData, 'sub'>
+      >(refreshTokenDto.refreshToken, {
+        secret: this.configService.get<string>('jwtSecret.refresh'),
+        audience: this.configService.get('jwtSecret.audience'),
+        issuer: this.configService.get('jwtSecret.issuer'),
+      });
 
       const user = await this.usersService.findOne(sub);
 
       return await this.generateTokensProvider.generateTokens(user);
     } catch (error) {
-        throw new UnauthorizedException()
+      throw new UnauthorizedException();
     }
   }
 }

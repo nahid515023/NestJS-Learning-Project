@@ -1,5 +1,6 @@
 import {
   Body,
+  ClassSerializerInterceptor,
   Controller,
   DefaultValuePipe,
   Get,
@@ -7,6 +8,7 @@ import {
   Patch,
   Post,
   Query,
+  UseInterceptors,
 } from '@nestjs/common';
 import { CreateUserDtos } from './dtos/create-user.dto';
 import { UpdateUserDto } from './dtos/update-user.dto';
@@ -32,6 +34,8 @@ export class UsersController {
     return this.usersService.getUser(limit, page);
   }
 
+  @Auth(AuthType.None)
+  @UseInterceptors(ClassSerializerInterceptor)
   @Post()
   createUsers(
     @Body() createUserDto: CreateUserDtos,

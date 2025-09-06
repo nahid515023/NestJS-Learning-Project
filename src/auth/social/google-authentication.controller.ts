@@ -7,12 +7,12 @@ import { Auth } from '../decorator/auth.decorator';
 @Auth(AuthType.None)
 @Controller('auth/google-authentication')
 export class GoogleAuthenticationController {
-    constructor(
-        private readonly googleAuthenticationService:GoogleAuthenticationService
-    ){}
+  constructor(
+    private readonly googleAuthenticationService: GoogleAuthenticationService,
+  ) {}
 
-    @Post()
-    authenticate(@Body() googleTokenDto:GoogleTokenDto){
-        return this.googleAuthenticationService.authentication(googleTokenDto);
-    }
+  @Post()
+  authenticate(@Body() googleTokenDto: GoogleTokenDto) {
+    return this.googleAuthenticationService.authentication(googleTokenDto);
+  }
 }

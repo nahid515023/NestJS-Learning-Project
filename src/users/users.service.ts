@@ -23,8 +23,8 @@ export class UsersService {
     private readonly usersCreateManyProvider: UsersCreateManyProvider,
     private readonly createUserProviders: CreateUserProviders,
     private readonly findOneUserByEmailProvider: FindOneUserByEmailProvider,
-    private readonly findOneByGoogleIdProvider:FindOneByGoogleIdProvider,
-    private readonly createGoogleUserProvider:CreateGoogleUserProvider
+    private readonly findOneByGoogleIdProvider: FindOneByGoogleIdProvider,
+    private readonly createGoogleUserProvider: CreateGoogleUserProvider,
   ) {}
 
   async create(
@@ -38,7 +38,7 @@ export class UsersService {
     return user;
   }
 
-  async findOne(userid: number):Promise<Users> {
+  async findOne(userid: number): Promise<Users> {
     let user: Users | null = null;
 
     try {
@@ -67,12 +67,11 @@ export class UsersService {
     return await this.findOneUserByEmailProvider.findOneByEmail(email);
   }
 
-  async findOneByGoogleId(googleId:string):Promise<Users|null>{
+  async findOneByGoogleId(googleId: string): Promise<Users | null> {
     return await this.findOneByGoogleIdProvider.findOneByGoogleId(googleId);
   }
 
-  async createUserByGoogle(googleUser:GoogleUser){
+  async createUserByGoogle(googleUser: GoogleUser) {
     return await this.createGoogleUserProvider.createGoogleUser(googleUser);
   }
-
 }
